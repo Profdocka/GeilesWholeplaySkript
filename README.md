@@ -82,6 +82,7 @@ Mit **F7** öffnet sich ein Schnelleingabefeld — einfach den Charakter- oder F
 ### 🔌 Optionale Integrationen
 - **qbx_vehiclekeys** — Fahrzeugschlüssel-System (QBox)
 - **ox_inventory** — Waffeninventar-Integration
+- **scully_emotemenu** — Walkstyle des Charakters bleibt nach Ducken und Modellwechsel erhalten
 
 ---
 
@@ -137,6 +138,7 @@ Jede Rolle bekommt ein eigenes Waffen-Loadout. Starten mit: `/gwtwoubleinkusskul
 |---|---|
 | [qbx_vehiclekeys](https://github.com/Qbox-project/qbx_vehiclekeys) | Fahrzeugschlüssel-System — erlaubt `/gwkeys` für Schlüsselvergabe |
 | [ox_inventory](https://github.com/overextended/ox_inventory) | Waffeninventar — Waffen werden als Items ins Inventar gelegt |
+| [scully_emotemenu](https://github.com/Scullyy/scully_emotemenu) | Emote-Menü — der Walkstyle des Charakters bleibt nach dem Ducken und Modellwechsel erhalten |
 | baseevents | Benötigt für den Twouble-Spielmodus (Tod-Erkennung) |
 | chat | Benötigt für Befehlsbeschreibungen im Chat |
 

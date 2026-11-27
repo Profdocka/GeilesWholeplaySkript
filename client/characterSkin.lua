@@ -40,6 +40,9 @@ Cosmetics = function(pedHandle, pedJson, ShouldHaveWeapon)
 	if (pedWalk ~= nil) then
 		Walkstyle(pedHandle, pedWalk)
 	end
+	if pedHandle == PlayerPedId() then
+		SyncWalkstyleWithEmotemenu(pedWalk)
+	end
 	if (pedWeapon ~= nil and ShouldHaveWeapon == true) then
 		Weapon(pedHandle, pedWeapon)
 	end
@@ -95,6 +98,20 @@ Walkstyle = function(pedHandle, pedWalk)
 
 	SetPedMovementClipset(pedHandle, pedWalk, 0.5)
 	RemoveAnimSet(pedWalk)
+end
+
+--- Teilt scully_emotemenu den Walkstyle des Spielers mit, sofern es auf dem Server läuft.
+--- Sonst setzt scully beim Aufstehen aus dem Ducken oder beim Modellwechsel
+--- seinen eigenen gespeicherten Walkstyle bzw. den Default.
+--- Nutzt die Events statt der Exports, da der Export resetWalk in scully fehlerhaft ist.
+---@param pedWalk string|nil Name des GTA Walkstyles, nil für den Default
+SyncWalkstyleWithEmotemenu = function(pedWalk)
+	if GetResourceState('scully_emotemenu') ~= 'started' then return end
+	if pedWalk ~= nil then
+		TriggerEvent('scully_emotemenu:setWalk', pedWalk)
+	else
+		TriggerEvent('scully_emotemenu:resetWalk')
+	end
 end
 
 ---Spezielle detaillierte Veränderungen für die Freemode Charaktermodelle
