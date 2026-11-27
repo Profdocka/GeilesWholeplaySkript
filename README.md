@@ -83,6 +83,7 @@ Mit **F7** öffnet sich ein Schnelleingabefeld — einfach den Charakter- oder F
 - **qbx_vehiclekeys** — Fahrzeugschlüssel-System (QBox)
 - **ox_inventory** — Waffeninventar-Integration
 - **scully_emotemenu** — Walkstyle des Charakters bleibt nach Ducken und Modellwechsel erhalten
+- **Qbox / QBCore** — Der zufällige Charakter wird erst nach der Charakter- und Spawnauswahl vergeben
 
 ---
 

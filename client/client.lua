@@ -86,10 +86,19 @@ local function OnPlayerSpawnedLogic(isFirstJoin)
     end
 end
 
+---Ob ein Framework mit eigener Charakterauswahl läuft (Qbox oder QBCore).
+---Dann wird der zufällige Charakter erst beim Entlassen in die Open World vergeben.
+---@return boolean
+local function HasFrameworkCharacterSelection()
+    return GetResourceState('qbx_core') == 'started' or GetResourceState('qb-core') == 'started'
+end
+
 ---Was mit dem Spieler passiert, sobald er in der Spielwelt gespawnt ist
 ---und sich bewegen kann (Standalone / spawnmanager)
 AddEventHandler("playerSpawned", function()
     Citizen.Wait(10)
+    --Mit Framework übernimmt "QBCore:Client:OnPlayerLoaded" den ersten Spawn
+    if HasJustJoined and HasFrameworkCharacterSelection() then return end
     local isFirstJoin = HasJustJoined
     if HasJustJoined then
         HasJustJoined = false
@@ -97,8 +106,20 @@ AddEventHandler("playerSpawned", function()
     OnPlayerSpawnedLogic(isFirstJoin)
 end)
 
----Fallback für Frameworks wie Qbox/QBCore, bei denen das spawnmanager-Event
----"playerSpawned" beim ersten Joinen nicht ausgelöst wird.
+---Qbox/QBCore: Wird ausgelöst, wenn der Spieler nach Charakter- und Spawnauswahl
+---in die Open World entlassen wird. Erst dann gibt es den zufälligen Charakter,
+---sonst kommt es zum Konflikt mit der Charaktervorschau und illenium-appearance.
+AddEventHandler("QBCore:Client:OnPlayerLoaded", function()
+    if not HasJustJoined then return end
+    HasJustJoined = false
+    --qbx_spawn teleportiert erst nach dem Event und blendet danach ein
+    while not IsScreenFadedIn() do
+        Citizen.Wait(100)
+    end
+    OnPlayerSpawnedLogic(true)
+end)
+
+---Fallback für Standalone-Server, falls "playerSpawned" beim ersten Joinen nicht ausgelöst wird.
 ---Wartet bis der Spieler im Netzwerk aktiv ist und löst die Spawn-Logik aus,
 ---falls "playerSpawned" bis dahin noch nicht gefeuert hat.
 Citizen.CreateThread(function()
@@ -106,7 +127,7 @@ Citizen.CreateThread(function()
         Citizen.Wait(500)
     end
     Citizen.Wait(3000)
-    if HasJustJoined then
+    if HasJustJoined and not HasFrameworkCharacterSelection() then
         HasJustJoined = false
         OnPlayerSpawnedLogic(true)
     end
